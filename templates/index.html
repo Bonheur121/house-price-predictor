@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rwanda Housing Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== GENERAL STYLES ===== */
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Poppins',sans-serif; line-height:1.6; background:#f4f6f8; color:#333; }
+  a { text-decoration:none; color:inherit; transition:0.3s; }
+  h1,h2 { margin-bottom:15px; }
+  section { padding:60px 20px; }
+  .container { max-width:1100px; margin:auto; }
+
+  /* ===== HEADER ===== */
+  header { 
+    background:rgb(230, 250, 255);
+    color:#fff; padding:17px 20px; 
+    position:sticky; top:0; z-index:1000; 
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+  .nav-container { 
+     display:flex;
+     justify-content:space-between; 
+     align-items:center; 
+     max-width:1100px; 
+     margin:auto; 
+     flex-wrap:wrap;}
+  header .logo {
+    display:flex; 
+    align-items:center;
+    gap:10px;
+    font-weight:600; 
+    font-size:22px; }
+  header .logo img {
+    position: absolute;
+    width:220px;
+    height:170px;
+    padding:10px;
+    margin-left: -85px;
+    margin-top: 13px;
+  }
+  header .Span{
+   color: black; font-weight: bolder;
+    margin-left: 140px;
+  }
+  nav a { margin-left:20px; font-weight:500; color: black; font-weight: bolder; }
+  nav a:hover {  background:#00c6ff; color:#fff; border-radius: 20px; padding: 7px; }
+
+  @media (max-width:768px){ .nav-container{ flex-direction:column; gap:10px;} nav a{ margin-left:0;} }
+
+  /* ===== HERO ===== */
+  .hero { text-align:center; padding:120px 20px; background: linear-gradient(135deg,#007bff,#00c6ff); color:#fff; border-radius:0 0 50% 50% / 20%; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+  .hero h1 { font-size:44px; margin-bottom:15px; background: linear-gradient(90deg,#fff,#00f0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textmove 3s linear infinite alternate;}
+  .hero p { font-size:20px; margin-bottom:30px;}
+  .hero-btn { background:#fff; color:#007bff; padding:15px 30px; border-radius:50px; font-weight:600; display:inline-block; box-shadow:0 4px 8px rgba(0,0,0,0.15); transition:0.3s;}
+  .hero-btn:hover{ background:#00c6ff; color:#fff;}
+
+  @keyframes textmove{ 0% { background-position:0%; } 100% { background-position:100%; } }
+
+  /* ===== PREDICTION FORM ===== */
+  #predict { background:#fff; border-radius:20px; box-shadow:0 8px 30px rgba(0,0,0,0.1); margin-top:-80px; position:relative; z-index:10;}
+  #predict h2 { text-align:center; margin-bottom:30px; color:#007bff; font-size:32px;}
+  .predict-container{ max-width:600px; margin:auto; padding:30px; display:flex; flex-direction:column; gap:15px; }
+  .predict-container label{ font-weight:500; font-weight: bolder;}
+  .predict-container input, .predict-container select{ padding:12px 15px; border-radius:10px; border:1px solid #ddd; font-size:16px; transition:0.3s;}
+  .predict-container input:hover, .predict-container select:hover{ border-color:#007bff; box-shadow:0 0 10px rgba(0,198,255,0.2);}
+  .predict-container button{ padding:15px; border:none; border-radius:12px; background: linear-gradient(135deg,#007bff,#00c6ff); color:#fff; font-size:18px; font-weight:600; cursor:pointer; transition:0.3s; box-shadow:0 4px 10px rgba(0,0,0,0.15);}
+  .predict-container button:hover{ opacity:0.9; }
+  #result{ margin-top:20px; font-size:22px; color:#007bff; font-weight:600; text-align:center;}
+
+  /* ===== ABOUT ===== */
+  #about{ background:#f4f6f8; color:#333;}
+  #about h2{ text-align:center; margin-bottom:25px; font-size:32px;}
+  .about-container{ max-width:800px; margin:auto; text-align:center; font-size:18px; line-height:1.8; }
+
+  /* ===== CONTACT ===== */
+  #contact{ background:#e0f7ff; color:#333;}
+  #contact h2{ text-align:center; margin-bottom:25px; font-size:32px;}
+  .contact-container{ max-width:600px; margin:auto; text-align:center; font-size:18px; line-height:1.8; }
+
+  /* ===== FOOTER ===== */
+  footer{ text-align:center; background:#222; color:#fff; padding:20px; font-size:16px; }
+</style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <span class="Span">Rwanda Housing Analytics</span>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#predict">Predict</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <h1>Rwanda House Price Predictor</h1>
+    <p>Get accurate house price estimates using smart data analysis.</p>
+    <a href="#predict" class="hero-btn">Start Prediction</a>
+  </section>
+
+  <!-- ===== PREDICTION FORM ===== -->
+  <section id="predict">
+    <h2>Predict House Price</h2>
+    <form id="predictForm" class="predict-container">
+      <label>Bedrooms</label>
+      <input type="number" placeholder="e.g. 3" name="bedrooms" required>
+
+      <label>Square Meters</label>
+      <input type="number" placeholder="e.g. 150" name="sqm" required>
+
+      <label>Location</label>
+      <select required name="district">
+        <option value="" disabled selected>Select Location</option>
+        <option>Gasabo</option>
+        <option>Kicukiro</option>
+        <option>Nyarugenge</option>
+        <option>Huye</option>
+        <option>Musanze</option>
+        <option>Rubavu</option>
+        <option>Muhanga</option>
+        <option>Nyagatare</option>
+        <option>Gicumbi</option>
+        <option>Bugesera</option>
+        <option>Rwamagana</option>
+      </select>
+
+      <button type="submit">Predict Price</button>
+      <div id="result">Predicted Price will appear here</div>
+    </form>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <h2>About This Project</h2>
+    <div class="about-container">
+      <p>This website helps users estimate house prices in Rwanda using data-driven models. It is designed for buyers, sellers, and real estate professionals to make informed decisions. The clean and professional design ensures a user-friendly experience while maintaining credibility.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-container">
+      <p>Email: igihozobonheur121@gmail.com</p>
+      <p>Phone: +250 795 584 260</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2026 Rwanda Housing Analytics. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    document.getElementById("predictForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        let formData = new FormData(this);
+
+        fetch("/predict", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success){
+                document.getElementById("result").innerText = "Predicted Price: " + data.predicted_price;
+            } else {
+                document.getElementById("result").innerText = "Error: " + data.error;
+            }
+        })
+        .catch(err => {
+            document.getElementById("result").innerText = "Error: " + err;
+        });
+    });
+  </script>
+
+</body>
+</html>
